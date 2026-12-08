@@ -1,0 +1,496 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/Game.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_circle_blue.png" id="2_blue_circle"]
+[ext_resource type="Texture2D" path="res://asset/sprites/icon_home.png" id="3_home"]
+[ext_resource type="Texture2D" path="res://asset/sprites/heart_active.png" id="4_heart"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_orange.png" id="5_btn_orange"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_blue_wide.png" id="6_btn_blue"]
+[ext_resource type="Texture2D" path="res://asset/sprites/panel_cream.png" id="7_panel"]
+[ext_resource type="Texture2D" path="res://asset/sprites/star_active.png" id="8_star"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_green.png" id="9_btn_green"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
+bg_color = Color(0.76, 0.67, 0.54, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.45, 0.30, 0.16, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.95, 0.92, 0.85, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = -20.0
+offset_bottom = 92.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="HomeBtn" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture_normal = ExtResource("2_blue_circle")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="TopBar/HomeBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_home")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.28, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 30
+text = "LEVEL 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeartsBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Heart1" type="TextureRect" parent="TopBar/HeartsBox"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+texture = ExtResource("4_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="TopBar/HeartsBox"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+texture = ExtResource("4_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="TopBar/HeartsBox"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+texture = ExtResource("4_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HintLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 104.0
+offset_right = -24.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.45, 0.34, 0.24, 1)
+theme_override_font_sizes/font_size = 18
+text = "Ketuk panah sesuai urutan untuk mengeluarkannya!"
+horizontal_alignment = 1
+
+[node name="BoardArea" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 150.0
+offset_right = -20.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoardFrame" type="Panel" parent="BoardArea"]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+
+[node name="BoardContainer" type="Node2D" parent="BoardArea/BoardFrame"]
+position = Vector2(12, 12)
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -110.0
+offset_right = -36.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LevelsBtn" type="TextureButton" parent="BottomBar"]
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+texture_normal = ExtResource("6_btn_blue")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BottomBar/LevelsBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.48, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartBtn" type="TextureButton" parent="BottomBar"]
+custom_minimum_size = Vector2(210, 72)
+layout_mode = 2
+texture_normal = ExtResource("5_btn_orange")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BottomBar/RestartBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.24, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "ULANGI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="NinePatchRect" parent="WinOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -195.0
+offset_right = 215.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_panel")
+patch_margin_left = 36
+patch_margin_top = 36
+patch_margin_right = 36
+patch_margin_bottom = 36
+
+[node name="Title" type="Label" parent="WinOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 28.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.24, 0.52, 0.14, 1)
+theme_override_font_sizes/font_size = 36
+text = "LEVEL SELESAI!"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="WinOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 82.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.42, 0.28, 0.16, 1)
+theme_override_font_sizes/font_size = 20
+text = "Selamat! Semua panah berhasil keluar."
+horizontal_alignment = 1
+
+[node name="StarsRow" type="HBoxContainer" parent="WinOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 132.0
+offset_bottom = 222.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="WinOverlay/Panel/StarsRow"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="WinOverlay/Panel/StarsRow"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="WinOverlay/Panel/StarsRow"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+texture = ExtResource("8_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsRow" type="HBoxContainer" parent="WinOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -112.0
+offset_right = -18.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MenuBtn" type="TextureButton" parent="WinOverlay/Panel/ButtonsRow"]
+custom_minimum_size = Vector2(108, 70)
+layout_mode = 2
+texture_normal = ExtResource("6_btn_blue")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="WinOverlay/Panel/ButtonsRow/MenuBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.48, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReplayBtn" type="TextureButton" parent="WinOverlay/Panel/ButtonsRow"]
+custom_minimum_size = Vector2(122, 70)
+layout_mode = 2
+texture_normal = ExtResource("5_btn_orange")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="WinOverlay/Panel/ButtonsRow/ReplayBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.24, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "ULANGI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextBtn" type="TextureButton" parent="WinOverlay/Panel/ButtonsRow"]
+custom_minimum_size = Vector2(128, 70)
+layout_mode = 2
+texture_normal = ExtResource("9_btn_green")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="WinOverlay/Panel/ButtonsRow/NextBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.35, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "LANJUT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="NinePatchRect" parent="GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -170.0
+offset_right = 210.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_panel")
+patch_margin_left = 36
+patch_margin_top = 36
+patch_margin_right = 36
+patch_margin_bottom = 36
+
+[node name="Title" type="Label" parent="GameOverOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 34.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.75, 0.16, 0.14, 1)
+theme_override_font_sizes/font_size = 38
+text = "NYAWA HABIS!"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="GameOverOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 102.0
+offset_right = -28.0
+offset_bottom = 176.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.42, 0.28, 0.16, 1)
+theme_override_font_sizes/font_size = 21
+text = "Terlalu banyak panah yang terhalang.
+Ayo coba lagi!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="GameOverOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -112.0
+offset_right = -24.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HomeBtn" type="TextureButton" parent="GameOverOverlay/Panel/ButtonsRow"]
+custom_minimum_size = Vector2(160, 74)
+layout_mode = 2
+texture_normal = ExtResource("6_btn_blue")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="GameOverOverlay/Panel/ButtonsRow/HomeBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.48, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TryAgainBtn" type="TextureButton" parent="GameOverOverlay/Panel/ButtonsRow"]
+custom_minimum_size = Vector2(185, 74)
+layout_mode = 2
+texture_normal = ExtResource("9_btn_green")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="GameOverOverlay/Panel/ButtonsRow/TryAgainBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.35, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "COBA LAGI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="BoardArea/BoardFrame" to="." method="_on_board_frame_gui_input"]
+[connection signal="pressed" from="TopBar/HomeBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="BottomBar/LevelsBtn" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="BottomBar/RestartBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="WinOverlay/Panel/ButtonsRow/MenuBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="WinOverlay/Panel/ButtonsRow/ReplayBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="WinOverlay/Panel/ButtonsRow/NextBtn" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="GameOverOverlay/Panel/ButtonsRow/HomeBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="GameOverOverlay/Panel/ButtonsRow/TryAgainBtn" to="." method="_on_restart_pressed"]

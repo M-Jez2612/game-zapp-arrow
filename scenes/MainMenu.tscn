@@ -1,0 +1,333 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_green.png" id="2_green"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_blue_wide.png" id="3_blue"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_orange.png" id="4_orange"]
+[ext_resource type="Texture2D" path="res://asset/sprites/arrow_head.png" id="5_head"]
+[ext_resource type="Texture2D" path="res://asset/sprites/arrow_body.png" id="6_body"]
+[ext_resource type="Texture2D" path="res://asset/sprites/arrow_tail.png" id="7_tail"]
+[ext_resource type="Texture2D" path="res://asset/sprites/panel_cream.png" id="8_panel"]
+[ext_resource type="Texture2D" path="res://asset/sprites/btn_circle_red.png" id="9_red_circle"]
+[ext_resource type="Texture2D" path="res://asset/sprites/icon_close.png" id="10_close"]
+[ext_resource type="Texture2D" path="res://asset/sprites/icon_sound.png" id="11_sound"]
+[ext_resource type="Texture2D" path="res://asset/sprites/icon_music.png" id="12_music"]
+[ext_resource type="Texture2D" path="res://asset/sprites/icon_vibrate.png" id="13_vibrate"]
+[ext_resource type="Texture2D" path="res://asset/sprites/toggle_on.png" id="14_toggle"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.95, 0.92, 0.85, 1)
+
+[node name="CenterVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -310.0
+offset_right = 180.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="MascotRow" type="HBoxContainer" parent="CenterVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 0
+
+[node name="Tail" type="TextureRect" parent="CenterVBox/MascotRow"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("7_tail")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="Body" type="TextureRect" parent="CenterVBox/MascotRow"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("6_body")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Head" type="TextureRect" parent="CenterVBox/MascotRow"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("5_head")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="CenterVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.16, 0.08, 1)
+theme_override_font_sizes/font_size = 52
+text = "ZAPP ARROW"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="CenterVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.36, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+text = "2D Grid Logic Puzzle"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterVBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="PlayBtn" type="TextureButton" parent="CenterVBox"]
+custom_minimum_size = Vector2(260, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_green")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CenterVBox/PlayBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.35, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "MAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelsBtn" type="TextureButton" parent="CenterVBox"]
+custom_minimum_size = Vector2(260, 86)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_blue")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CenterVBox/LevelsBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.48, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "PILIH LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsBtn" type="TextureButton" parent="CenterVBox"]
+custom_minimum_size = Vector2(260, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_orange")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CenterVBox/SettingsBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.24, 0.05, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "PENGATURAN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="NinePatchRect" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -190.0
+offset_right = 210.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_panel")
+patch_margin_left = 36
+patch_margin_top = 36
+patch_margin_right = 36
+patch_margin_bottom = 36
+
+[node name="Title" type="Label" parent="SettingsOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.32, 0.18, 0.08, 1)
+theme_override_font_sizes/font_size = 30
+text = "PENGATURAN"
+horizontal_alignment = 1
+
+[node name="CloseBtn" type="TextureButton" parent="SettingsOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 0
+texture_normal = ExtResource("9_red_circle")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="SettingsOverlay/Panel/CloseBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_close")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="SettingsOverlay/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 90.0
+offset_right = -36.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+
+[node name="SoundRow" type="HBoxContainer" parent="SettingsOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="SettingsOverlay/Panel/VBox/SoundRow"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("11_sound")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SettingsOverlay/Panel/VBox/SoundRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.32, 0.18, 0.08, 1)
+theme_override_font_sizes/font_size = 24
+text = "Efek Suara"
+
+[node name="SoundToggle" type="TextureButton" parent="SettingsOverlay/Panel/VBox/SoundRow"]
+custom_minimum_size = Vector2(88, 50)
+layout_mode = 2
+texture_normal = ExtResource("14_toggle")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MusicRow" type="HBoxContainer" parent="SettingsOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="SettingsOverlay/Panel/VBox/MusicRow"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("12_music")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SettingsOverlay/Panel/VBox/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.32, 0.18, 0.08, 1)
+theme_override_font_sizes/font_size = 24
+text = "Musik Latar"
+
+[node name="MusicToggle" type="TextureButton" parent="SettingsOverlay/Panel/VBox/MusicRow"]
+custom_minimum_size = Vector2(88, 50)
+layout_mode = 2
+texture_normal = ExtResource("14_toggle")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VibrateRow" type="HBoxContainer" parent="SettingsOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="SettingsOverlay/Panel/VBox/VibrateRow"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("13_vibrate")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SettingsOverlay/Panel/VBox/VibrateRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.32, 0.18, 0.08, 1)
+theme_override_font_sizes/font_size = 24
+text = "Getar"
+
+[node name="VibrateToggle" type="TextureButton" parent="SettingsOverlay/Panel/VBox/VibrateRow"]
+custom_minimum_size = Vector2(88, 50)
+layout_mode = 2
+texture_normal = ExtResource("14_toggle")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="CenterVBox/PlayBtn" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterVBox/LevelsBtn" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="CenterVBox/SettingsBtn" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="SettingsOverlay/Panel/CloseBtn" to="." method="_on_close_settings_pressed"]
+[connection signal="pressed" from="SettingsOverlay/Panel/VBox/SoundRow/SoundToggle" to="." method="_on_sound_toggle_pressed"]
+[connection signal="pressed" from="SettingsOverlay/Panel/VBox/MusicRow/MusicToggle" to="." method="_on_music_toggle_pressed"]
+[connection signal="pressed" from="SettingsOverlay/Panel/VBox/VibrateRow/VibrateToggle" to="." method="_on_vibrate_toggle_pressed"]
